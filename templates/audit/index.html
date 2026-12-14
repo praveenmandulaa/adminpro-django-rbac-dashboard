@@ -1,0 +1,15 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<div style="padding:24px;border:1px solid #94a3b855;border-radius:16px">
+<h2>Audit Logs</h2><p>{{ total }} matching activities · Actor IDs identify accounts.</p>
+<form method="get" style="display:flex;gap:12px;flex-wrap:wrap;margin:20px 0">
+<input name="q" value="{{ q }}" placeholder="Actor ID, target or object ID">
+<input name="action" value="{{ action }}" placeholder="Action e.g. UPDATE">
+<button type="submit">Filter</button><button name="export" value="csv">Export CSV (max 10,000)</button>
+</form>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Time</th><th>Actor ID</th><th>Action</th><th>Target</th><th>Changes</th><th>Status</th></tr></thead><tbody>
+{% for log in page_obj %}<tr style="border-bottom:1px solid #94a3b855"><td>{{ log.created_at|date:'Y-m-d H:i:s' }}</td><td>{{ log.actor|default:'System / anonymous' }}</td><td>{{ log.action }}</td><td>{{ log.target }} #{{ log.object_id }}</td><td><details><summary>Details</summary><p>Before: {{ log.before }}</p><p>After: {{ log.after }}</p><p>Request: {{ log.request_id }}</p></details></td><td>{{ log.status|default:'—' }}</td></tr>{% empty %}<tr><td colspan="6">No activities found.</td></tr>{% endfor %}</tbody></table></div>
+<p>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+{% if page_obj.has_previous %}<a href="?q={{ q|urlencode }}&amp;action={{ action|urlencode }}&amp;page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
+{% if page_obj.has_next %}<a href="?q={{ q|urlencode }}&amp;action={{ action|urlencode }}&amp;page={{ page_obj.next_page_number }}">Next</a>{% endif %}</p></div>
+{% endblock %}

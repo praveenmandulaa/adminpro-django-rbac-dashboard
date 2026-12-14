@@ -41,6 +41,7 @@ ALLOWED_HOSTS = [
 # ==========================================================
 
 INSTALLED_APPS = [
+    'apps.business',
     
     # Django built-in applications
     "django.contrib.admin",
@@ -266,3 +267,23 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
 }
+
+# Phase 10 API settings
+from apps.api.settings import API_REST_FRAMEWORK, API_SIMPLE_JWT
+for _app in ('apps.api','rest_framework','django_filters','drf_spectacular','rest_framework_simplejwt.token_blacklist'):
+    if _app not in INSTALLED_APPS: INSTALLED_APPS = [*INSTALLED_APPS, _app]
+REST_FRAMEWORK = {**globals().get('REST_FRAMEWORK', {}), **API_REST_FRAMEWORK}
+SIMPLE_JWT = {**globals().get('SIMPLE_JWT', {}), **API_SIMPLE_JWT}
+SPECTACULAR_SETTINGS = {**globals().get('SPECTACULAR_SETTINGS', {}), 'TITLE':'AdminPro API','VERSION':'1.0.0','SERVE_PERMISSIONS':['rest_framework.permissions.AllowAny']}
+
+# Phase 11 audit settings
+INSTALLED_APPS = [*INSTALLED_APPS, 'apps.audit.apps.AuditConfig']
+MIDDLEWARE = [*MIDDLEWARE, 'apps.audit.middleware.AuditMiddleware']
+
+# Phase 12 notifications
+INSTALLED_APPS = [*INSTALLED_APPS, 'apps.notifications.apps.NotificationsConfig']
+
+# Phase 13 hardening
+INSTALLED_APPS = [*INSTALLED_APPS, 'apps.hardening']
+from apps.hardening.configuration import configure as configure_hardening
+configure_hardening(globals())

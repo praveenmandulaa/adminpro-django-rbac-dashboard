@@ -7,7 +7,7 @@ SYSTEM = ('USER', 'ADMIN', 'SUPERADMIN')
 PREFIX = 'CUSTOM:'
 # Only explicitly approved business permissions can be delegated.
 # Future modules must be reviewed before adding their app/model pairs.
-BUSINESS_MODELS = set()
+BUSINESS_MODELS = {('business','department'), ('business','employee'), ('business','project')}
 REPORT_PERMISSION = 'accounts.view_workspace_report'
 
 def allowed_permissions():

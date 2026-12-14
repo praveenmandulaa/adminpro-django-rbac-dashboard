@@ -35,6 +35,8 @@
 
     {% block extra_css %}{% endblock %}
 
+<link rel="stylesheet" href="{% static 'css/business.css' %}">
+<link rel="stylesheet" href="{% static 'css/notifications.css' %}">
 </head>
 
 <body>
@@ -91,6 +93,7 @@
 
     {% block extra_js %}{% endblock %}
 
+<script defer src="{% static 'js/notifications.js' %}"></script>
 </body>
 
 </html>

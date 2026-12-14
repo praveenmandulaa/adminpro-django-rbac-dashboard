@@ -34,3 +34,15 @@ Thumbs.db
 
 # Node
 node_modules/
+deploy14/.env
+*.dump
+# Phase 15
+**/.env
+**/.env.*
+*.pyc
+*.sql
+*.pem
+*.key
+*.p12
+*.pfx
+*.bak

@@ -1,0 +1,17 @@
+
+.env
+.env.*
+**/.env
+**/.env.*
+venv/
+.venv/
+.git/
+media/
+staticfiles/
+**/__pycache__/
+*.sqlite3
+*.dump
+*.sql
+*.log
+*.pem
+*.key

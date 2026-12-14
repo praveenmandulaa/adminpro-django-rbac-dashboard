@@ -1,0 +1,1 @@
+{% extends 'layouts/base.html' %}{% block content %}<article class="premium-panel b9"><h2>Delete {{ obj }}?</h2><p>This action cannot be undone.</p><form method="post">{% csrf_token %}<button class="app-button">Confirm deletion</button> <a href="{% url 'business:list' key %}">Cancel</a></form></article>{% endblock %}

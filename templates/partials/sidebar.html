@@ -186,7 +186,11 @@
         {% if perms.accounts.view_workspace_report %}
         <div class="nav-section"><div class="menu-label">REPORTS</div><a class="nav-link" href="{% url 'accounts:workspace_report' %}">Workspace Report</a></div>
         {% endif %}
-    </nav>
+{% if perms.business.view_department or perms.business.view_employee or perms.business.view_project %}<div class="nav-section"><div class="menu-label">BUSINESS</div>
+{% if perms.business.view_department %}<a class="nav-link" href="{% url 'business:list' 'departments' %}">Departments</a>{% endif %}
+{% if perms.business.view_employee %}<a class="nav-link" href="{% url 'business:list' 'employees' %}">Employees</a>{% endif %}
+{% if perms.business.view_project %}<a class="nav-link" href="{% url 'business:list' 'projects' %}">Projects</a>{% endif %}</div>{% endif %}
+    {# Phase 11 audit #}{% if request.user.is_super_admin %}<div class="nav-section"><div class="menu-label">AUDIT</div><a class="nav-link" href="{% url 'audit:index' %}">Audit Logs</a></div>{% endif %}</nav>
 
     <!-- Sidebar Footer -->
     <div class="sidebar-footer">

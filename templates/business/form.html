@@ -1,0 +1,1 @@
+{% extends 'layouts/base.html' %}{% block content %}<article class="premium-panel b9"><h2>{{ page_title }}</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button class="app-button app-button-primary">Save</button> <a href="{% url 'business:list' key %}">Cancel</a></form></article>{% endblock %}
