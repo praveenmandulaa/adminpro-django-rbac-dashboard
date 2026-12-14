@@ -76,3 +76,6 @@ class User(AbstractUser):
             self.role == self.Role.SUPERADMIN
             and self.is_superuser
         )
+
+from .profile_models import ProfilePreference, LoginEvent
+from . import profile_signals

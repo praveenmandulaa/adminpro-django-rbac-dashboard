@@ -29,3 +29,9 @@ urlpatterns += [
     path("users/<int:pk>/delete/", user_views.user_delete, name="user_delete"),
     path("users/<int:pk>/status/", user_views.user_status, name="user_status"),
 ]
+
+from . import profile_views
+urlpatterns += [
+    path("profile/", profile_views.profile, name="profile"),
+    path("profile/picture/remove/", profile_views.remove_picture, name="profile_remove_picture"),
+]

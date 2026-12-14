@@ -1,0 +1,15 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+{% block title %}My Profile{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/profile.css' %}">{% endblock %}
+{% block content %}
+<section class="profile-hero"><div>{% if request.user.profile_image %}<img class="profile-photo" src="{{ request.user.profile_image.url }}" alt="Profile photo">{% endif %}</div><div><h2>{{ request.user.full_name }}</h2><p>{{ request.user.get_role_display }} · {{ request.user.username }}</p><p>Joined {{ request.user.date_joined|date:'d M Y' }} · Last login {{ request.user.last_login|date:'d M Y H:i' }}</p></div></section>
+<div class="profile-panels">
+{% for message in messages %}<p>{{ message }}</p>{% endfor %}
+<section class="premium-panel"><h3>Personal information</h3><form method="post">{% csrf_token %}<input type="hidden" name="action" value="details">{{ form.as_p }}<button class="app-button app-button-primary">Save details</button></form></section>
+<section class="premium-panel"><h3>Profile picture</h3><form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="picture">{{ picture.as_p }}<button class="app-button app-button-primary">Upload picture</button></form><form method="post" action="{% url 'accounts:profile_remove_picture' %}">{% csrf_token %}<button class="app-button app-button-secondary">Remove picture</button></form></section>
+<section class="premium-panel"><h3>Change password</h3><form method="post">{% csrf_token %}<input type="hidden" name="action" value="password">{{ password.as_p }}<button class="app-button app-button-primary">Change password</button></form></section>
+<section class="premium-panel"><h3>Preferences</h3><form method="post" id="profile-preferences">{% csrf_token %}<input type="hidden" name="action" value="preferences">{{ preferences.as_p }}<button class="app-button app-button-primary">Save preferences</button></form><span id="saved-profile-theme" data-theme="{{ preferences.instance.theme }}" hidden></span></section>
+<section class="premium-panel"><h3>Recent successful logins</h3>{% for event in events %}<p>{{ event.timestamp|date:'d M Y H:i:s' }}</p>{% empty %}<p>No login history recorded yet.</p>{% endfor %}</section>
+</div>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/profile.js' %}" defer></script>{% endblock %}
