@@ -1,0 +1,96 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Dashboard{% endblock %} | AdminPro
+    </title>
+
+    <!-- Initialize saved theme before rendering -->
+
+    <script src="{% static 'js/theme-init.js' %}"></script>
+
+    <!-- Global Styles -->
+
+    <link rel="stylesheet"
+          href="{% static 'css/themes.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/dashboard.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/components.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/premium.css' %}">
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        {% include "partials/sidebar.html" %}
+
+        <button type="button"
+                class="sidebar-backdrop"
+                id="sidebarBackdrop"
+                aria-label="Close sidebar"
+                tabindex="-1"
+                hidden>
+        </button>
+
+        <main class="main-content">
+
+            {% include "partials/topbar.html" %}
+
+            <section class="content">
+
+                {% include "partials/breadcrumbs.html" %}
+
+                {% block content %}
+                {% endblock %}
+
+            </section>
+
+            <footer class="footer">
+
+                &copy; {% now "Y" %} AdminPro.
+                Built with Django.
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Django Messages -->
+
+    {% include "partials/toasts.html" %}
+
+    <!-- Locally Hosted Chart.js -->
+
+    <script src="{% static 'vendor/chartjs/chart.umd.js' %}"
+            defer></script>
+
+    <!-- Dashboard Functionality -->
+
+    <script src="{% static 'js/dashboard.js' %}"
+            defer></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

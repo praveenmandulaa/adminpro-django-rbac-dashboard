@@ -1,0 +1,250 @@
+
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --dark: #10172d;
+    --text: #111827;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: #f8fafc;
+}
+
+.auth-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+.brand-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 55px 65px;
+    color: #fff;
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            #312e81,
+            transparent 45%
+        ),
+        linear-gradient(135deg, #10172d, #172554);
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+}
+
+.accent {
+    color: #818cf8;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #818cf8;
+}
+
+.brand-content h1 {
+    font-size: clamp(36px, 4vw, 64px);
+    line-height: 1.15;
+    margin: 24px 0;
+}
+
+.brand-content h1 span {
+    color: #a5b4fc;
+}
+
+.brand-content p {
+    max-width: 420px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+.feature-list {
+    list-style: none;
+    margin-top: 32px;
+}
+
+.feature-list li {
+    margin-bottom: 18px;
+    color: #e0e7ff;
+    font-size: 15px;
+}
+
+.brand-panel footer {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.login-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    animation: fadeIn 0.6s ease;
+}
+
+.login-card h2 {
+    font-size: 36px;
+    margin: 14px 0 10px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 15px 16px;
+    font-size: 15px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px #4f46e51a;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 75px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-button {
+    width: 100%;
+    padding: 16px;
+    background: var(--primary);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-button:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 8px 20px #4f46e533;
+}
+
+.alert-error {
+    padding: 14px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.secure-text {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-panel {
+        padding: 30px;
+        min-height: 100px;
+    }
+
+    .brand-content,
+    .brand-panel footer {
+        display: none;
+    }
+
+    .login-panel {
+        padding: 40px 24px;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

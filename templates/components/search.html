@@ -1,0 +1,27 @@
+<form method="get" class="app-search">
+
+    <input type="search"
+           name="q"
+           value="{{ request.GET.q }}"
+           placeholder="Search records..."
+           aria-label="Search records">
+
+    <button type="submit"
+            class="app-button app-button-primary">
+
+        Search
+
+    </button>
+
+    {% if request.GET.q %}
+
+        <a href="{{ request.path }}"
+           class="app-button app-button-secondary">
+
+            Clear
+
+        </a>
+
+    {% endif %}
+
+</form>

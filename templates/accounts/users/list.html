@@ -1,0 +1,15 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<article class="premium-panel">
+<div class="panel-heading"><div><h3>Manage Users</h3><p>Manage registered accounts.</p></div><a class="app-button app-button-primary" href="{% url 'accounts:user_create' %}">+ Create User</a></div>
+<form method="get" class="app-search" style="flex-wrap:wrap">
+<input class="ui-input" style="width:auto" type="search" name="q" value="{{ q }}" placeholder="Search users" aria-label="Search users">
+<select class="ui-select" style="width:auto" name="role" aria-label="Role"><option value="">All roles</option><option value="USER" {% if role == 'USER' %}selected{% endif %}>User</option>{% if request.user.is_super_admin %}<option value="ADMIN" {% if role == 'ADMIN' %}selected{% endif %}>Admin</option><option value="SUPERADMIN" {% if role == 'SUPERADMIN' %}selected{% endif %}>Super Admin</option>{% endif %}</select>
+<select class="ui-select" style="width:auto" name="status" aria-label="Status"><option value="">All statuses</option><option value="active" {% if status == 'active' %}selected{% endif %}>Active</option><option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactive</option></select>
+<button class="app-button app-button-primary">Filter</button><a class="app-button app-button-secondary" href="{% url 'accounts:user_list' %}">Clear</a></form>
+<p>{{ page_obj.paginator.count }} account{{ page_obj.paginator.count|pluralize }}</p>
+<div class="table-responsive"><table class="app-table"><thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+{% for account in page_obj %}<tr><td>{{ account.username }}</td><td>{{ account.email }}</td><td>{{ account.get_role_display }}</td><td>{% if account.is_active %}<span class="app-badge app-badge-success">Active</span>{% else %}<span class="app-badge app-badge-danger">Inactive</span>{% endif %}</td><td><a class="app-button app-button-secondary" href="{% url 'accounts:user_detail' account.pk %}">View</a> {% if account.pk in editable_ids %}<a class="app-button app-button-secondary" href="{% url 'accounts:user_update' account.pk %}">Edit</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5">No matching accounts.</td></tr>{% endfor %}</tbody></table></div>
+{% include "components/pagination.html" %}</article>{% endblock %}

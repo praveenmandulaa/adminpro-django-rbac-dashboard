@@ -1,0 +1,28 @@
+{% load static %}
+
+<article class="premium-stat-card">
+
+    <div class="stat-heading">
+
+        <span>{{ card.label }}</span>
+
+        <span class="stat-icon">
+
+            <img
+                src="{% static 'vendor/lucide/icons/'|add:card.icon|add:'.svg' %}"
+                alt=""
+            >
+
+        </span>
+
+    </div>
+
+    <strong class="stat-value">
+        {{ card.value }}
+    </strong>
+
+    <small>
+        {{ card.description|default:"Current account information" }}
+    </small>
+
+</article>

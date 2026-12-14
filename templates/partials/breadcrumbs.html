@@ -1,0 +1,14 @@
+<nav class="app-breadcrumb"
+     aria-label="Breadcrumb">
+
+    <a href="{% url 'dashboard:index' %}">
+        Workspace
+    </a>
+
+    <span aria-hidden="true">/</span>
+
+    <span aria-current="page">
+        {{ page_title|default:"Dashboard" }}
+    </span>
+
+</nav>

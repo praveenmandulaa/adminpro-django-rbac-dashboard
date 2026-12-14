@@ -1,0 +1,35 @@
+
+{% if messages %}
+
+    <div class="toast-container"
+         aria-live="polite">
+
+        {% for message in messages %}
+
+            <div class="app-toast toast-{{ message.level_tag }}">
+
+                <div class="toast-content">
+
+                    <strong>
+                        {{ message.level_tag|title }}
+                    </strong>
+
+                    <p>{{ message }}</p>
+
+                </div>
+
+                <button type="button"
+                        class="toast-close"
+                        aria-label="Dismiss notification">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% endif %}

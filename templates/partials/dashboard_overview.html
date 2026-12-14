@@ -1,0 +1,316 @@
+{% load static %}
+
+<section class="premium-welcome">
+
+    <div class="welcome-content">
+
+        <span class="welcome-label">
+            {{ heading }}
+        </span>
+
+        <h2>
+            Welcome,
+            {{ current_user.full_name|default:current_user.username }}!
+        </h2>
+
+        <p>{{ description }}</p>
+
+    </div>
+
+    <img class="welcome-decoration"
+         src="{% static 'vendor/lucide/icons/layers.svg' %}"
+         alt="">
+
+</section>
+
+
+<!-- Statistics -->
+
+<div class="premium-stats">
+
+    {% for card in cards %}
+
+        {% include "components/stat_card.html" with card=card only %}
+
+    {% endfor %}
+
+</div>
+
+
+{% if show_analytics %}
+
+    <!-- Dynamic Charts -->
+
+    {{ chart_data|json_script:"dashboard-data" }}
+
+    <div class="analytics-grid">
+
+        <article class="premium-panel">
+
+            <h3>Account Distribution</h3>
+
+            <p>Accounts grouped by assigned role.</p>
+
+            <div class="chart-container">
+
+                <canvas id="roleChart"
+                        role="img"
+                        aria-label="Account distribution chart">
+                </canvas>
+
+            </div>
+
+            <ul class="chart-data-list">
+
+    {% if role == "SUPERADMIN" %}
+
+        <li>
+            Super Admin:
+            {{ chart_data.role_counts.0 }}
+        </li>
+
+        <li>
+            Admin:
+            {{ chart_data.role_counts.1 }}
+        </li>
+
+        <li>
+            User:
+            {{ chart_data.role_counts.2 }}
+        </li>
+
+    {% elif role == "ADMIN" %}
+
+        <li>
+            Normal Users:
+            {{ chart_data.role_counts.0 }}
+        </li>
+
+    {% endif %}
+
+</ul>
+
+        </article>
+
+        <article class="premium-panel">
+
+            <h3>Account Status</h3>
+
+            <p>Active and inactive accounts.</p>
+
+            <div class="chart-container">
+
+                <canvas id="statusChart"
+                        role="img"
+                        aria-label="Account status chart">
+                </canvas>
+
+            </div>
+
+            <p>
+                Active: {{ chart_data.status_counts.0 }}
+                |
+                Inactive: {{ chart_data.status_counts.1 }}
+            </p>
+
+        </article>
+
+    </div>
+
+
+    <!-- Recent Users -->
+
+    <article class="premium-panel">
+
+        <div class="panel-heading">
+
+            <div>
+
+                <h3>Recent Accounts</h3>
+
+                <p>Latest registered users.</p>
+
+            </div>
+
+            {% if current_user.is_super_admin or current_user.is_admin %}
+
+                <a class="app-button app-button-primary"
+                   href="{% url 'accounts:user_list' %}">
+
+                    Manage Users
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="app-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Joined</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for account in recent_users %}
+
+                        <tr>
+
+                            <td>
+
+                                <div class="table-user">
+
+                                    <span class="table-avatar">
+                                        {{ account.username|first|upper }}
+                                    </span>
+
+                                    <strong>
+                                        {{ account.username }}
+                                    </strong>
+
+                                </div>
+
+                            </td>
+
+                            <td>{{ account.email }}</td>
+
+                            <td>
+                                {{ account.get_role_display }}
+                            </td>
+
+                            <td>
+
+                                {% if account.is_active %}
+
+                                    <span class="app-badge app-badge-success">
+                                        Active
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="app-badge app-badge-danger">
+                                        Inactive
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ account.date_joined|date:"d M Y" }}
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="5">
+                                No accounts available.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </article>
+
+{% else %}
+
+    <!-- Personal Profile -->
+
+    <article class="premium-panel">
+
+        <h3>My Profile</h3>
+
+        <div class="premium-profile-grid">
+
+            <div>
+                <small>Username</small>
+                <strong>{{ current_user.username }}</strong>
+            </div>
+
+            <div>
+                <small>Full Name</small>
+                <strong>
+                    {{ current_user.full_name|default:"Not provided" }}
+                </strong>
+            </div>
+
+            <div>
+                <small>Email Address</small>
+                <strong>{{ current_user.email }}</strong>
+            </div>
+
+            <div>
+                <small>Account Role</small>
+                <strong>
+                    {{ current_user.get_role_display }}
+                </strong>
+            </div>
+
+            <div>
+                <small>Last Login</small>
+                <strong>
+                    {{ current_user.last_login|date:"d M Y, h:i A" }}
+                </strong>
+            </div>
+
+            <div>
+                <small>Member Since</small>
+                <strong>
+                    {{ current_user.date_joined|date:"d M Y" }}
+                </strong>
+            </div>
+
+        </div>
+
+    </article>
+
+{% endif %}
+
+
+{% if current_user.is_superuser and current_user.is_staff %}
+
+    <article class="premium-panel">
+
+        <h3>Quick Actions</h3>
+
+        <div class="quick-action-grid">
+
+            <a href="{% url 'accounts:user_list' %}">
+                <strong>Manage Users</strong>
+                <small>Manage registered accounts.</small>
+            </a>
+
+            <a href="{% url 'admin:auth_group_changelist' %}">
+                <strong>Groups &amp; Permissions</strong>
+                <small>Configure system permissions.</small>
+            </a>
+
+            <a href="{% url 'admin:index' %}">
+                <strong>System Administration</strong>
+                <small>Open Django administration.</small>
+            </a>
+
+        </div>
+
+    </article>
+
+{% endif %}

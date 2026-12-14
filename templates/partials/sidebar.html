@@ -1,0 +1,217 @@
+{% load static %}
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- Brand -->
+    <a href="{% url 'dashboard:index' %}"
+       class="sidebar-brand">
+
+        <span class="brand-icon">
+            <img
+                src="{% static 'vendor/lucide/icons/layers.svg' %}"
+                alt=""
+                class="sidebar-icon"
+            >
+        </span>
+
+        <span class="brand-text">
+            AdminPro<span>.</span>
+        </span>
+
+    </a>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav"
+         aria-label="Main navigation">
+
+        <div class="nav-section">
+
+            <div class="menu-label">
+                WORKSPACE
+            </div>
+
+            <a href="{% url 'dashboard:index' %}"
+               class="nav-link"
+               title="Dashboard">
+
+                <img
+                    src="{% static 'vendor/lucide/icons/layout-dashboard.svg' %}"
+                    class="sidebar-icon"
+                    alt=""
+                >
+
+                <span class="nav-text">
+                    Dashboard
+                </span>
+
+            </a>
+
+            {% if request.user.is_super_admin %}
+
+                <a href="{% url 'dashboard:superadmin' %}"
+                   class="nav-link {% if request.resolver_match.url_name == 'superadmin' %}active{% endif %}"
+                   title="Super Admin"
+                   {% if request.resolver_match.url_name == 'superadmin' %}aria-current="page"{% endif %}>
+
+                    <img
+                        src="{% static 'vendor/lucide/icons/shield-check.svg' %}"
+                        class="sidebar-icon"
+                        alt=""
+                    >
+
+                    <span class="nav-text">
+                        Super Admin
+                    </span>
+
+                </a>
+
+            {% endif %}
+
+            {% if request.user.is_super_admin or request.user.is_admin %}
+
+                <a href="{% url 'dashboard:admin' %}"
+                   class="nav-link {% if request.resolver_match.url_name == 'admin' %}active{% endif %}"
+                   title="Admin Dashboard"
+                   {% if request.resolver_match.url_name == 'admin' %}aria-current="page"{% endif %}>
+
+                    <img
+                        src="{% static 'vendor/lucide/icons/user-cog.svg' %}"
+                        class="sidebar-icon"
+                        alt=""
+                    >
+
+                    <span class="nav-text">
+                        Admin Dashboard
+                    </span>
+
+                </a>
+
+            {% endif %}
+
+
+            {% if request.user.is_super_admin or request.user.role == "USER" %}
+
+                <a href="{% url 'dashboard:user' %}"
+                   class="nav-link {% if request.resolver_match.url_name == 'user' %}active{% endif %}"
+                   title="User Dashboard"
+                   {% if request.resolver_match.url_name == 'user' %}aria-current="page"{% endif %}>
+
+                    <img
+                        src="{% static 'vendor/lucide/icons/user-round.svg' %}"
+                        class="sidebar-icon"
+                        alt=""
+                    >
+
+                    <span class="nav-text">
+                        {% if request.user.is_super_admin %}
+                            User Dashboard
+                        {% else %}
+                            My Dashboard
+                        {% endif %}
+                    </span>
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        {% if request.user.is_super_admin or request.user.is_admin %}
+            <div class="nav-section">
+                <div class="menu-label">USER MANAGEMENT</div>
+                <a href="{% url 'accounts:user_list' %}"
+                   class="nav-link {% if request.resolver_match.namespace == 'accounts' %}active{% endif %}"
+                   title="Manage Users">
+
+                    <img
+                        src="{% static 'vendor/lucide/icons/users.svg' %}"
+                        class="sidebar-icon"
+                        alt=""
+                    >
+
+                    <span class="nav-text">
+                        Manage Users
+                    </span>
+
+                </a>
+            </div>
+        {% endif %}
+
+        {% if request.user.is_super_admin %}
+
+            <div class="nav-section">
+
+                <div class="menu-label">
+                    ADMINISTRATION
+                </div>
+
+
+
+                <a href="{% url 'admin:auth_group_changelist' %}"
+                   class="nav-link"
+                   title="Groups and Permissions">
+
+                    <img
+                        src="{% static 'vendor/lucide/icons/shield.svg' %}"
+                        class="sidebar-icon"
+                        alt=""
+                    >
+
+                    <span class="nav-text">
+                        Groups &amp; Permissions
+                    </span>
+
+                </a>
+
+                <a href="{% url 'admin:index' %}"
+                   class="nav-link"
+                   title="System Administration">
+
+                    <img
+                        src="{% static 'vendor/lucide/icons/settings.svg' %}"
+                        class="sidebar-icon"
+                        alt=""
+                    >
+
+                    <span class="nav-text">
+                        System Administration
+                    </span>
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+
+        <div class="sidebar-profile">
+
+            <div class="sidebar-avatar">
+                {{ request.user.username|first|upper }}
+            </div>
+
+            <div class="sidebar-profile-info">
+
+                <strong>
+                    {{ request.user.full_name|default:request.user.username }}
+                </strong>
+
+                <small>
+                    {{ request.user.get_role_display }}
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="sidebar-version">
+            AdminPro v1.0.0
+        </div>
+
+    </div>
+
+</aside>

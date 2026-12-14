@@ -1,0 +1,4 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<article class="premium-panel"><h3>{{ page_title }}</h3><form method="post">{% csrf_token %}{% include "components/form_fields.html" %}<button class="app-button app-button-primary" type="submit">Save User</button> <a class="app-button app-button-secondary" href="{% url 'accounts:user_list' %}">Cancel</a></form></article>{% endblock %}

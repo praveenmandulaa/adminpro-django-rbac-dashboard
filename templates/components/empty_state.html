@@ -1,0 +1,27 @@
+{% load static %}
+
+<div class="app-empty-state">
+
+    <img src="{% static 'vendor/lucide/icons/search.svg' %}"
+         alt="">
+
+    <h3>
+        {{ empty_title|default:"No records found" }}
+    </h3>
+
+    <p>
+        {{ empty_message|default:"There are no records to display." }}
+    </p>
+
+    {% if create_url %}
+
+        <a href="{{ create_url }}"
+           class="app-button app-button-primary">
+
+            Create Record
+
+        </a>
+
+    {% endif %}
+
+</div>

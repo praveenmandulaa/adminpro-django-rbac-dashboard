@@ -1,0 +1,166 @@
+
+{% load static %}
+
+<header class="topbar">
+
+    <div class="topbar-left">
+
+        <!-- Sidebar Toggle -->
+        <button type="button"
+                class="icon-button topbar-button"
+                id="sidebarToggle"
+                aria-label="Toggle sidebar"
+                aria-controls="sidebar"
+                aria-expanded="true"
+                title="Toggle sidebar"
+                >
+
+            <img src="{% static 'vendor/lucide/icons/panel-left.svg' %}"
+                 class="topbar-icon"
+                 alt="">
+
+        </button>
+
+        <!-- Page Information -->
+        <div class="page-heading">
+
+            <h1>
+                {{ page_title|default:"Dashboard" }}
+            </h1>
+
+            <p>Management Workspace</p>
+
+        </div>
+
+    </div>
+
+    <div class="topbar-right">
+
+        <!-- Theme Toggle -->
+        <button type="button"
+                class="icon-button topbar-button"
+                id="themeToggle"
+                aria-label="Toggle color theme"
+                title="Toggle theme"
+                >
+
+            <img src="{% static 'vendor/lucide/icons/moon.svg' %}"
+                 class="topbar-icon"
+                 id="themeIcon"
+                 data-moon="{% static 'vendor/lucide/icons/moon.svg' %}"
+                 data-sun="{% static 'vendor/lucide/icons/sun.svg' %}"
+                 alt="">
+
+        </button>
+
+        <div class="topbar-divider"></div>
+
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown"
+             id="profileDropdown">
+
+            <button type="button"
+                    class="profile-trigger"
+                    id="profileToggle"
+                    aria-expanded="false"
+                    aria-controls="profileMenu">
+
+                <span class="topbar-avatar">
+                    {{ request.user.username|first|upper }}
+                </span>
+
+                <span class="topbar-user-info">
+
+                    <strong>
+                        {{ request.user.full_name|default:request.user.username }}
+                    </strong>
+
+                    <small>
+                        {{ request.user.get_role_display }}
+                    </small>
+
+                </span>
+
+                <img src="{% static 'vendor/lucide/icons/chevron-down.svg' %}"
+                     class="topbar-icon profile-chevron"
+                     alt="">
+
+            </button>
+
+            <!-- Dropdown Content -->
+            <div class="profile-menu"
+                 id="profileMenu"
+                 hidden>
+
+                <div class="profile-menu-header">
+
+                    <strong>
+                        {{ request.user.full_name|default:request.user.username }}
+                    </strong>
+
+                    <small>
+                        {{ request.user.email }}
+                    </small>
+
+                    <span class="status-badge status-success">
+                        {{ request.user.get_role_display }}
+                    </span>
+
+                </div>
+
+                <div class="profile-menu-divider"></div>
+
+                <a href="{% url 'dashboard:index' %}"
+                   class="profile-menu-item">
+
+                    <img src="{% static 'vendor/lucide/icons/user-round.svg' %}"
+                         class="topbar-icon"
+                         alt="">
+
+                    <span>Account overview</span>
+
+                </a>
+
+                {% if request.user.is_superuser and request.user.is_staff %}
+
+                    <a href="{% url 'admin:password_change' %}"
+                       class="profile-menu-item">
+
+                        <img src="{% static 'vendor/lucide/icons/key-round.svg' %}"
+                             class="topbar-icon"
+                             alt="">
+
+                        <span>Change password</span>
+
+                    </a>
+
+                {% endif %}
+
+                <div class="profile-menu-divider"></div>
+
+                <!-- Secure Logout -->
+                <form method="post"
+                      action="{% url 'accounts:logout' %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="profile-menu-item profile-logout">
+
+                        <img src="{% static 'vendor/lucide/icons/log-out.svg' %}"
+                             class="topbar-icon"
+                             alt="">
+
+                        <span>Sign out</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
