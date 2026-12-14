@@ -1,0 +1,3 @@
+{% extends 'layouts/base.html' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}<article class="premium-panel"><h2>{{ page_title }}</h2><p>Only approved permissions and custom roles are available.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button class="app-button app-button-primary" type="submit">Save</button> <a class="app-button app-button-secondary" href="{% url 'accounts:role_list' %}">Back to roles</a></form></article>{% endblock %}

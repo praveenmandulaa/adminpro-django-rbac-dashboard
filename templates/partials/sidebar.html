@@ -120,7 +120,7 @@
             <div class="nav-section">
                 <div class="menu-label">USER MANAGEMENT</div>
                 <a href="{% url 'accounts:user_list' %}"
-                   class="nav-link {% if request.resolver_match.namespace == 'accounts' %}active{% endif %}"
+                   class="nav-link {% if request.resolver_match.url_name|slice:':5' == 'user_' %}active{% endif %}"
                    title="Manage Users">
 
                     <img
@@ -147,9 +147,9 @@
 
 
 
-                <a href="{% url 'admin:auth_group_changelist' %}"
+                <a href="{% url 'accounts:role_list' %}"
                    class="nav-link"
-                   title="Groups and Permissions">
+                   title="Groups and Permissions" {% if request.resolver_match.url_name|slice:':5' == 'role_' %}aria-current="page"{% endif %}>
 
                     <img
                         src="{% static 'vendor/lucide/icons/shield.svg' %}"
@@ -183,6 +183,9 @@
 
         {% endif %}
 
+        {% if perms.accounts.view_workspace_report %}
+        <div class="nav-section"><div class="menu-label">REPORTS</div><a class="nav-link" href="{% url 'accounts:workspace_report' %}">Workspace Report</a></div>
+        {% endif %}
     </nav>
 
     <!-- Sidebar Footer -->

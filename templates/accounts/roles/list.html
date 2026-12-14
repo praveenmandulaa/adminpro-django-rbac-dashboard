@@ -1,0 +1,10 @@
+{% extends 'layouts/base.html' %}
+{% block title %}Roles & Permissions{% endblock %}
+{% block content %}
+<article class="premium-panel"><h2>Roles &amp; Permissions</h2><p>System roles are protected. Custom roles grant approved workspace permissions.</p>
+<a class="app-button app-button-primary" href="{% url 'accounts:role_create' %}">Create role</a>
+<form method="get"><input class="ui-input" name="q" value="{{ q }}" placeholder="Search roles"><button class="app-button">Search</button></form>
+<div style="overflow-x:auto"><table style="width:100%;text-align:left;border-spacing:12px"><thead><tr><th>Role</th><th>Type</th><th>Permissions</th><th>Actions</th></tr></thead><tbody>
+{% for group in page_obj %}<tr><td>{{ group.name }}</td><td>{% if group.name in system %}System{% else %}Custom{% endif %}</td><td>{% for p in group.permissions.all %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td><td>{% if group.name not in system %}<a href="{% url 'accounts:role_edit' group.pk %}">Edit</a><form method="post" action="{% url 'accounts:role_delete' group.pk %}">{% csrf_token %}<button class="app-button" type="submit">Delete unassigned role</button></form>{% else %}Protected{% endif %}</td></tr>{% empty %}<tr><td colspan="4">No roles found.</td></tr>{% endfor %}</tbody></table></div>
+{% if page_obj.has_previous %}<a href="?q={{ q|urlencode }}&page={{ page_obj.previous_page_number }}">Previous</a>{% endif %} Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} {% if page_obj.has_next %}<a href="?q={{ q|urlencode }}&page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+</article>{% endblock %}

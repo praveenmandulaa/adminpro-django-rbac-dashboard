@@ -47,6 +47,7 @@ class User(AbstractUser):
 
     class Meta:
         db_table = "users"
+        permissions = [("view_workspace_report", "Can view workspace report")]
         ordering = ["-created_at"]
 
     def __str__(self):

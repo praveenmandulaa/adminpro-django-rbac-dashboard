@@ -23,7 +23,8 @@ def visible(actor):
 
 
 def sync_role(account):
-    account.groups.set([Group.objects.get(name=account.role)])
+    account.groups.remove(*account.groups.exclude(name__startswith="CUSTOM:"))
+    account.groups.add(Group.objects.get(name=account.role))
     account.user_permissions.clear()
 
 
